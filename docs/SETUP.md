@@ -191,6 +191,39 @@ with the same file name and the same view IDs (`nap_mx_iv_icon`, `nap_mx_tv_titl
 `nap_mx_tv_adv`, `nap_mx_tv_desc`, `nap_mx_iv_main`, `nap_mx_btn_cta`) in your app module — it wins
 over the plugin's copy at merge time.
 
+### 3-9. Installed app list and privacy signals
+
+When the nap mx server configures a collection interval, the Android SDK can collect the list of
+apps installed on the device. Account for this in your privacy policy and Google Play Data safety
+form. Any of these `privacy` values passed to `initialize()` blocks reading, storing and sending
+the list:
+
+| Value | Meaning |
+| :--- | :--- |
+| `childDirected: true` | COPPA |
+| `gdprConsent: false` | GDPR consent refused |
+| `ccpaDoNotSell: true` | CCPA do-not-sell |
+| `usPrivacy` with `Y` as its third character (for example `1YYN`) | US Privacy opt-out |
+
+If none of them applies, including when they are left unset, collection follows the server setting.
+See the [privacy guide](https://napmx.github.io/#/android/native/privacy).
+
+### 3-10. Optional: mobile network generation
+
+Only if you need to tell 2G/3G/4G/5G apart on Android 12 (API 32) and lower, declare the permission
+below and request it at runtime. Ads load without it.
+
+```xml
+<uses-permission android:name="android.permission.READ_PHONE_STATE" />
+```
+
+### 3-11. Google SDK bidding ad sources
+
+With the `admanager` adapter, the nap mx guide recommends adding Google's bidding ad sources to your
+app for the best revenue. Follow the current list in the
+[Android guide](https://napmx.github.io/#/android/native/getting-started) and add each network's
+dependency and Maven repository to your app. The plugin does not include them.
+
 ---
 
 ## 4. iOS
@@ -254,7 +287,16 @@ if (Platform.OS === 'ios') {
 
 The plugin calls `MobileAds.shared.start()` during `initialize()` only when this key is present.
 
-### 4-5. Customising the native ad layout
+Google's bidding ad sources are not included either; see the
+[iOS guide](https://napmx.github.io/#/ios/native/getting-started) if you want them.
+
+### 4-5. SKAdNetwork
+
+Add the `SKAdNetworkItems` published by each ad network you enable to `Info.plist`, so that installs
+can be attributed to your ads. Take the identifiers from each network's own integration guide; they
+change over time and the plugin does not add them.
+
+### 4-6. Customising the native ad layout
 
 `NativeAd` looks for an `AMMNativeAdView.xib` in your app bundle first and falls back to a
 programmatic layout. Ship your own xib whose File's Owner is `AMMNativeAdView` and whose outlets
