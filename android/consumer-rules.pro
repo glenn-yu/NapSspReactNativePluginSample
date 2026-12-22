@@ -18,6 +18,7 @@
 -keep class com.nasmedia.unity.** { *; }
 -keep class com.nasmedia.naveradmanager.** { *; }
 -keep class com.nasmedia.teads.** { *; }
+-keep class com.nasmedia.moloco.** { *; }
 -keep class com.nasmedia.mobwith.** { *; }
 -dontwarn com.nasmedia.**
 

@@ -17,7 +17,7 @@ apply plugin: 'org.jetbrains.kotlin.android'
 //   napSsp.mediations=all      adds every adapter (see the repository note below)
 // Unset (the default) links the core SDK only, matching the official nap mx guide.
 def rawMediations = ((project.findProperty('napSsp.mediations') ?: '') as String).trim()
-def allMediations = ['admanager', 'adfit', 'pangle', 'applovin', 'unity', 'naveradmanager', 'teads'] as Set
+def allMediations = ['admanager', 'adfit', 'pangle', 'applovin', 'unity', 'naveradmanager', 'teads', 'moloco'] as Set
 def enabledMediations = rawMediations.equalsIgnoreCase('all')
     ? allMediations
     : rawMediations.split(',').collect { it.trim().toLowerCase() }.findAll { !it.isEmpty() }.toSet()
@@ -53,6 +53,7 @@ def napSspSdkCoordinates = [
     unity: 'io.github.nasmedia-tech:admixer-unity:2.1.1',
     naveradmanager: 'io.github.nasmedia-tech:admixer-naveradmanager:2.2.2',
     teads: 'io.github.nasmedia-tech:admixer-teads:2.2.0',
+    moloco: 'io.github.nasmedia-tech:admixer-moloco:0.1.0', // beta
 ]
 
 def napSspJavaVersion = JavaVersion.toVersion((project.findProperty('napSsp.javaVersion') ?: '17') as String)
@@ -157,5 +158,8 @@ dependencies {
     }
     if (mediationEnabled('teads')) {
         implementation napSspSdkCoordinates.teads
+    }
+    if (mediationEnabled('moloco')) {
+        implementation napSspSdkCoordinates.moloco
     }
 }

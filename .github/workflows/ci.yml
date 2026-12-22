@@ -55,6 +55,9 @@ jobs:
       - name: Assemble the plugin against the nap mx SDK
         run: ./gradlew :react-native-nap-ssp:assembleDebug --no-daemon
         working-directory: example/ExampleHostApp/android
+      - name: Assemble the host app with every mediation adapter
+        run: ./gradlew :app:assembleDebug -PnapSsp.mediations=all --no-daemon
+        working-directory: example/ExampleHostApp/android
 
   example:
     name: Example app tests
