@@ -1,7 +1,7 @@
 param(
     [string]$GradleUserHome = $(if ($env:GRADLE_USER_HOME) { $env:GRADLE_USER_HOME } else { Join-Path $env:USERPROFILE '.gradle' }),
     [string]$KotlinVersion = '2.1.20',
-    [string]$SdkVersion = '2.5.1'
+    [string]$SdkVersion = '2.7.0'
 )
 $ErrorActionPreference = 'Stop'
 $cache = Join-Path $GradleUserHome 'caches/modules-2/files-2.1'

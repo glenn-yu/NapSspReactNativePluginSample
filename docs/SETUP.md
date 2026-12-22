@@ -196,6 +196,9 @@ over the plugin's copy at merge time.
 
 ### 4-1. CocoaPods
 
+The plugin stays on `AdMixerMediation` 2.6.1, the last version published to CocoaPods. Native SDK
+2.7.0 and later are SPM-only and are not supported by this plugin yet.
+
 The base pod has no adapters by default. For adapters, declare the local plugin once before
 `use_native_modules!` in your existing target so autolinking sees the same pod source. Choose only
 the subspecs you use. CocoaPods AdFit uses the 1.1.x adapter; its 2.x releases are SPM-only and

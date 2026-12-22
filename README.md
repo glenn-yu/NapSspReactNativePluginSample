@@ -3,7 +3,7 @@
 > **Known runtime issues in 0.6.0 and 0.6.1:** Android full-screen native events can reach JavaScript multiple times; do not grant rewards based solely on the callback without server-side transaction deduplication. Full-screen events can also reach the wrong format when an ad unit ID is reused. iOS CocoaPods installs with adapter subspecs may omit the bridge source, and full-screen `isLoading()` is not implemented. In-flight iOS cancellation and late callbacks need further validation. These issues are not fixed by 0.6.1. See [release notes](https://github.com/glenn-yu/NapSspReactNativePluginSample/releases/tag/v0.6.1).
 
 [![npm version](https://img.shields.io/npm/v/react-native-nap-ssp.svg?style=flat-square)](https://www.npmjs.com/package/react-native-nap-ssp)
-[![Android SDK](https://img.shields.io/badge/Android%20SDK-2.5.1-brightgreen.svg?style=flat-square)](https://napmx.github.io/#/android/)
+[![Android SDK](https://img.shields.io/badge/Android%20SDK-2.7.0-brightgreen.svg?style=flat-square)](https://napmx.github.io/#/android/)
 [![iOS SDK](https://img.shields.io/badge/iOS%20SDK-2.6.1-brightgreen.svg?style=flat-square)](https://napmx.github.io/#/ios/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
 
@@ -14,6 +14,11 @@ native SDK.
 Official native guides: [Android](https://napmx.github.io/#/android/) · [iOS](https://napmx.github.io/#/ios/)
 
 ---
+
+## What's new in 0.6.3
+
+* **Android SDK update** — core `2.7.0` (BOM `2026.12.01`). Click counting and impression criteria changed in the SDK, so reported numbers may differ.
+* iOS is unchanged: CocoaPods ends at `AdMixerMediation` 2.6.1, and the SPM-only 2.7.0 is not supported yet.
 
 ## What's new in 0.6.2
 

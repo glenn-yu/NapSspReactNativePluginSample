@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.3 - 2026-12-22
+
+- Update Android core to 2.7.0, BOM to 2026.12.01, and the AdManager and Naver Ad Manager adapters to 2.2.2. Other adapters are unchanged.
+- The native SDK now counts every click and has revised banner and native impression criteria.
+- iOS stays on AdMixerMediation 2.6.1, the last CocoaPods release; SPM-only 2.7.0 is not supported yet.
+
 ## 0.6.2 - 2026-11-12
 
 - Fix duplicate full-screen events and isolate events by ad format and ad unit.

@@ -60,7 +60,7 @@ are on an older toolchain.
 You already ship the Google Mobile Ads SDK. Exclude it from the adapter:
 
 ```groovy
-implementation("io.github.nasmedia-tech:admixer-admanager:2.2.1") {
+implementation("io.github.nasmedia-tech:admixer-admanager:2.2.2") {
     exclude group: "com.google.android.gms", module: "play-services-ads"
 }
 ```

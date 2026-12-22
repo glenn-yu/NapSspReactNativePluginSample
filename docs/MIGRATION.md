@@ -1,5 +1,12 @@
 # Migration
 
+## 0.6.2 → 0.6.3
+
+- Android core moves to 2.7.0 and BOM to 2026.12.01 (AdManager and Naver Ad Manager adapters 2.2.2). No JavaScript API changes; rebuild the native app.
+- The SDK now counts every click (previously once per ad) and has revised banner and native impression criteria, so reported numbers may differ from before.
+- If your app changes the media key with `AdMixer.setObject(AdMixer.AX_OBJ_MEDIA_KEY, ...)` in native code, check the value: the SDK now applies it.
+- iOS is unchanged. CocoaPods ends at `AdMixerMediation` 2.6.1; 2.7.0 is distributed through SPM only and this plugin does not support it yet.
+
 ## 0.5.0 → 0.6.0
 
 - Android core moves to 2.5.1 and BOM to 2026.11.02; iOS Mediation moves to 2.6.1 or later within 2.x. Rebuild the native app after updating the package and dependencies.
