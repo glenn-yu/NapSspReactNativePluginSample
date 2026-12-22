@@ -258,12 +258,20 @@ cd ios && pod install --repo-update
 #### Opting in to 2.7.0
 
 The plugin ships a podspec that installs the official 2.7.0 release zip (checksum verified) through
-CocoaPods. Add one line inside your target in `ios/Podfile`, then run `pod install`:
+CocoaPods. Add one line inside your target in `ios/Podfile`:
 
 ```ruby
 pod 'AdMixerMediation', :podspec => '../node_modules/react-native-nap-ssp/ios/podspecs/AdMixerMediation.podspec'
 ```
 
+Then, from `ios/`:
+
+```bash
+pod update AdMixerMediation   # existing install (Podfile.lock already pins 2.6.1)
+pod install                   # new install without a Podfile.lock
+```
+
+On an existing install, `pod install` alone fails with "could not find compatible versions".
 Confirm that `ios/Podfile.lock` lists `AdMixerMediation (2.7.0)`. To return to 2.6.1, remove the
 line and run `pod update AdMixerMediation`. Adjust the path if your dependency is hoisted.
 

@@ -68,7 +68,7 @@ jobs:
         working-directory: example/ExampleHostApp/ios
         run: |
           unset USE_FRAMEWORKS
-          NAPSSP_IOS_MEDIATION=2.7.0 bundle exec pod install
+          NAPSSP_IOS_MEDIATION=2.7.0 bundle exec pod update AdMixerMediation --no-repo-update
           grep -q "^  - AdMixerMediation (2.7.0)" Podfile.lock
           bundle exec pod update AdMixerMediation --no-repo-update
           grep -q "^  - AdMixerMediation (2.6.1)" Podfile.lock
