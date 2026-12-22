@@ -478,6 +478,18 @@ async function testNormalizeAdError() {
   assert.strictEqual(normalized.nativeCode, 7);
 }
 
+async function testIosOptInPodspec() {
+  const fs = require('fs');
+  const path = require('path');
+  const relative = 'ios/podspecs/AdMixerMediation.podspec';
+  const podspec = fs.readFileSync(path.join(__dirname, '..', relative), 'utf8');
+  const version = /s\.version\s*=\s*'([^']+)'/.exec(podspec)[1];
+  assert.ok(podspec.includes(`/download/${version}/AdMixerMediation${version}.xcframework.zip`));
+  assert.match(podspec, /:sha256 => '[0-9a-f]{64}'/);
+  const setup = fs.readFileSync(path.join(__dirname, '..', 'docs/SETUP.md'), 'utf8');
+  assert.ok(setup.includes(`react-native-nap-ssp/${relative}`));
+}
+
 async function main() {
   const tests = [
     testExports,
@@ -496,6 +508,7 @@ async function main() {
     testAdUnitIdValidation,
     testInlineViews,
     testNormalizeAdError,
+    testIosOptInPodspec,
   ];
 
   for (const test of tests) {

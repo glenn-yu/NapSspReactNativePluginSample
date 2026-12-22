@@ -18,6 +18,10 @@ target 'ExampleHostApp' do
   # Declare the local plugin before autolinking and select only the adapters in use.
   pod 'NapSspPlugin', :path => '../node_modules/react-native-nap-ssp',
       :subspecs => ['GAM', 'AdFit']
+  # Opt in to nap mx Mediation 2.7.0; without this line CocoaPods installs 2.6.1.
+  if ENV['NAPSSP_IOS_MEDIATION'] == '2.7.0'
+    pod 'AdMixerMediation', :podspec => '../node_modules/react-native-nap-ssp/ios/podspecs/AdMixerMediation.podspec'
+  end
   config = use_native_modules!
 
   use_react_native!(

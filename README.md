@@ -4,7 +4,7 @@
 
 [![npm version](https://img.shields.io/npm/v/react-native-nap-ssp.svg?style=flat-square)](https://www.npmjs.com/package/react-native-nap-ssp)
 [![Android SDK](https://img.shields.io/badge/Android%20SDK-2.7.0-brightgreen.svg?style=flat-square)](https://napmx.github.io/#/android/)
-[![iOS SDK](https://img.shields.io/badge/iOS%20SDK-2.6.1-brightgreen.svg?style=flat-square)](https://napmx.github.io/#/ios/)
+[![iOS SDK](https://img.shields.io/badge/iOS%20SDK-2.6.1%20%7C%202.7.0%20opt--in-brightgreen.svg?style=flat-square)](https://napmx.github.io/#/ios/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
 
 React Native bridge for **nap mx** (KT Nasmedia's AdMixer SSP) — banner, native, inline video,
@@ -14,6 +14,10 @@ native SDK.
 Official native guides: [Android](https://napmx.github.io/#/android/) · [iOS](https://napmx.github.io/#/ios/)
 
 ---
+
+## What's new in 0.7.0
+
+* **iOS Mediation 2.7.0, opt-in** — add one Podfile line to install it through CocoaPods; the default stays at 2.6.1. See [Setup](./docs/SETUP.md#opting-in-to-27-0).
 
 ## What's new in 0.6.3
 

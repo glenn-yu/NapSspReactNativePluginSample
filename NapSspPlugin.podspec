@@ -25,7 +25,8 @@ Pod::Spec.new do |s|
   }
 
   s.dependency 'React-Core'
-  # Mediation 2.6.1 pulls in AdMixer Core >= 1.5.1.
+  # Mediation 2.6.1 pulls in AdMixer Core >= 1.5.1. CocoaPods trunk ends at 2.6.1; apps can
+  # opt in to 2.7.0 with ios/podspecs/AdMixerMediation.podspec (see docs/SETUP.md).
   s.dependency 'AdMixerMediation', '>= 2.6.1', '< 3.0'
 
   # Mediation adapters are opt-in. Add the matching subspec to your Podfile, e.g.
