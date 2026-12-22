@@ -44,14 +44,14 @@ if (project.hasProperty('napSsp.enableVendorSdk')) {
 // Keep pinned to the latest published Maven artifacts (verified against Maven Central).
 // https://napmx.github.io/#/android/native/getting-started
 def napSspSdkCoordinates = [
-    bom: 'io.github.nasmedia-tech:admixer-bom:2026.11.02',
-    core: 'io.github.nasmedia-tech:admixer-ssp:2.5.1',
-    adManager: 'io.github.nasmedia-tech:admixer-admanager:2.2.1',
+    bom: 'io.github.nasmedia-tech:admixer-bom:2026.12.01',
+    core: 'io.github.nasmedia-tech:admixer-ssp:2.7.0',
+    adManager: 'io.github.nasmedia-tech:admixer-admanager:2.2.2',
     adFit: 'io.github.nasmedia-tech:admixer-adfit:2.1.0',
     pangle: 'io.github.nasmedia-tech:admixer-pangle:2.2.0',
     appLovin: 'io.github.nasmedia-tech:admixer-applovin:2.1.0',
     unity: 'io.github.nasmedia-tech:admixer-unity:2.1.1',
-    naveradmanager: 'io.github.nasmedia-tech:admixer-naveradmanager:2.2.1',
+    naveradmanager: 'io.github.nasmedia-tech:admixer-naveradmanager:2.2.2',
     teads: 'io.github.nasmedia-tech:admixer-teads:2.2.0',
 ]
 

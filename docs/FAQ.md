@@ -21,6 +21,7 @@ inside the plugin would not help:
 ```groovy
 // android/settings.gradle
 dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
     repositories {
         google()
         mavenCentral()
@@ -60,7 +61,7 @@ are on an older toolchain.
 You already ship the Google Mobile Ads SDK. Exclude it from the adapter:
 
 ```groovy
-implementation("io.github.nasmedia-tech:admixer-admanager:2.2.1") {
+implementation("io.github.nasmedia-tech:admixer-admanager:2.2.2") {
     exclude group: "com.google.android.gms", module: "play-services-ads"
 }
 ```
@@ -136,11 +137,12 @@ Grant from the `rewarded` event only, and deduplicate on `transactionId`. Do not
 `completed` — playback completion and reward accrual are separate signals, and `completed` can fire
 without a reward.
 
-### `skipped` never fires on iOS
+### `skipped` never fires on a full-screen ad
 
-Correct, and not fixable from this plugin: `AMMRewardVideoDelegate` and
-`AMMVideoInterstitialDelegate` have no skip callback. Android delivers it through
-`AdListener.onAdSkipped()`. Do not build reward logic on `skipped`.
+This is expected. Interstitial video does not report a skip on either platform: the user closes it
+and you receive `closed`. Rewarded video reports `skipped` only on Android and only for some
+networks; the iOS delegates have no skip callback. Do not build reward or navigation logic on
+`skipped`.
 
 ---
 

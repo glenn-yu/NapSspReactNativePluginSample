@@ -182,13 +182,13 @@ export interface RewardPayload {
 export interface RewardedAdEventMap extends InterstitialAdEventMap {
   rewarded: RewardPayload;
   completed: void;
-  /** Not emitted on iOS — `AMMRewardVideoDelegate` has no skip callback. */
+  /** Android only, and only for networks that report a skip. */
   skipped: void;
 }
 
 export interface InterstitialVideoAdEventMap extends InterstitialAdEventMap {
   completed: void;
-  /** Not emitted on iOS — `AMMVideoInterstitialDelegate` has no skip callback. */
+  /** Not emitted by the SDK for interstitial video; handle `closed`. Kept for compatibility. */
   skipped: void;
 }
 

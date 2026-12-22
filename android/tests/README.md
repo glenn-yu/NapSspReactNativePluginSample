@@ -12,7 +12,7 @@ including a callback queued before teardown. No Android device or React Native A
 is needed. This is a focused listener test, not a replacement for the Android library
 build or device lifecycle tests.
 
-All dependencies must already exist in the local Gradle cache: AdMixer SSP 2.5.1,
+All dependencies must already exist in the local Gradle cache: AdMixer SSP 2.7.0,
 Kotlin compiler/stdlib/reflect/script-runtime 2.1.20, Trove, Kotlin coroutines, and
 JetBrains annotations. The runner performs no downloads and fails if anything is
 missing. Use `-GradleUserHome`, `-KotlinVersion`, or `-SdkVersion` to override those
