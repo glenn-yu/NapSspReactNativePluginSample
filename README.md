@@ -280,7 +280,7 @@ Naver Ad Manager, Teads.
 
 | Behaviour | Android | iOS |
 | :--- | :--- | :--- |
-| `skipped` event (rewarded, interstitial video) | ✅ | ❌ — the iOS delegates have no skip callback |
+| `skipped` event (rewarded; some networks only) | ✅ | ❌ — the iOS delegates have no skip callback |
 | `setTestMode()` / `setTestDeviceIds()` | ✅ | ❌ — resolves `false`; register test devices per network |
 | `privacy.usPrivacy` (IAB US Privacy string) | ✅ | ❌ |
 | `privacy.underAgeOfConsent` | ❌ | ✅ |

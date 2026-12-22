@@ -65,6 +65,7 @@ dependencies with the **consuming** project's repositories. Add them to your app
 ```groovy
 // android/settings.gradle
 dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
     repositories {
         google()
         mavenCentral()

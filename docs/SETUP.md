@@ -34,10 +34,10 @@ Autolinking picks the plugin up on both platforms. No manual registration is nee
 | :--- | :--- |
 | React Native | 0.76 or newer (package peer dependency) |
 | React | 18.2 or newer |
-| Android `minSdk` | 21 (higher for some adapters — see below) |
+| Android `minSdk` | 24 (React Native 0.76 minimum) |
 | Android `compileSdk` | 35 or newer |
 | Android Kotlin | Plugin defaults to 2.1.21; check host compatibility (see [Kotlin compatibility](#3-3-kotlin-compatibility)) |
-| iOS deployment target | 14.0 |
+| iOS deployment target | 15.1 (React Native 0.76 minimum) |
 | Xcode | 16+ (26+ when using the Teads adapter) |
 
 ---
@@ -75,6 +75,7 @@ using the consuming project's repositories.
 ```groovy
 // android/settings.gradle
 dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
     repositories {
         google()
         mavenCentral()

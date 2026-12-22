@@ -4,6 +4,7 @@
 
 - Update Android core to 2.7.0, BOM to 2026.12.01, and the AdManager and Naver Ad Manager adapters to 2.2.2. Other adapters are unchanged.
 - The native SDK now counts every click and has revised banner and native impression criteria.
+- Docs: interstitial video does not emit `skipped`; add `PREFER_SETTINGS` to the repository setup; state React Native's minimum OS versions.
 - iOS stays on AdMixerMediation 2.6.1, the last CocoaPods release; SPM-only 2.7.0 is not supported yet.
 
 ## 0.6.2 - 2026-11-12

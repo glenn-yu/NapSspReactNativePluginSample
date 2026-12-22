@@ -245,13 +245,14 @@ Listeners receive the short event name, not the native one.
 | `opened` | – | – | – | – | ✅ | ✅ | ✅ |
 | `closed` | – | – | – | – | ✅ | ✅ | ✅ |
 | `completed` | – | – | – | ✅ | – | ✅ | ✅ |
-| `skipped` | – | – | – | ✅ | – | ✅ Android only | ✅ Android only |
+| `skipped` | – | – | – | ✅ | – | – | ✅ Android, some networks |
 | `rewarded` | `RewardPayload` | – | – | – | – | – | ✅ |
 
 Inline views deliver these through props (`onAdLoaded`, `onAdFailedToLoad`, …) instead.
 
-> `skipped` never fires on iOS for the two full-screen video formats —
-> `AMMRewardVideoDelegate` and `AMMVideoInterstitialDelegate` have no skip callback.
+> Interstitial video does not emit `skipped`: handle `closed` instead. Rewarded video emits it only
+> on Android, and only when the network reports a skip. The iOS full-screen delegates have no skip
+> callback.
 
 A **show-phase** failure also arrives as `loadFailed`, with `phase: "show"`. Readiness depends on
 the SDK and platform: `isLoaded()` follows the native readiness reported with that event. On iOS
