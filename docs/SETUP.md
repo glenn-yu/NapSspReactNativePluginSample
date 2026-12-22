@@ -52,7 +52,7 @@ network SDK (and sometimes an extra Maven repository).
 ```properties
 # android/gradle.properties
 
-# Comma separated. Supported: admanager, adfit, pangle, applovin, unity, naveradmanager, teads, moloco (beta, Android only)
+# Comma separated. Supported: admanager, adfit, pangle, applovin, unity, naveradmanager, teads
 napSsp.mediations=admanager,adfit
 
 # Or link every adapter:
@@ -140,7 +140,7 @@ least the highest value among the adapters you enable.
 | Network | Minimum Android API |
 | :--- | :--- |
 | AdMixer core, Kakao AdFit, Pangle, Unity Ads, Teads | 21 (Android 5.0) |
-| Google Ad Manager, Naver Ad Manager, Moloco (beta) | 23 (Android 6.0) |
+| Google Ad Manager, Naver Ad Manager | 23 (Android 6.0) |
 | AppLovin | 24 (Android 7.0) |
 
 ### 3-5. Manifest

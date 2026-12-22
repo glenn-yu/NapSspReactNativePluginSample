@@ -3,7 +3,6 @@
 ## 0.6.3 - 2026-12-22
 
 - Update Android core to 2.7.0, BOM to 2026.12.01, and the AdManager and Naver Ad Manager adapters to 2.2.2. Other adapters are unchanged.
-- Add the opt-in Moloco mediation adapter (`admixer-moloco` 0.1.0, beta, Android only, `minSdk` 23). Ad delivery is not yet verified on a device.
 - The native SDK now counts every click and has revised banner and native impression criteria.
 - iOS stays on AdMixerMediation 2.6.1, the last CocoaPods release; SPM-only 2.7.0 is not supported yet.
 

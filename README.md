@@ -18,7 +18,6 @@ Official native guides: [Android](https://napmx.github.io/#/android/) · [iOS](h
 ## What's new in 0.6.3
 
 * **Android SDK update** — core `2.7.0` (BOM `2026.12.01`). Click counting and impression criteria changed in the SDK, so reported numbers may differ.
-* **Moloco adapter (beta, Android only)** — opt in with `napSsp.mediations=moloco`. Requires `minSdk` 23; ad delivery is not yet verified on a device.
 * iOS is unchanged: CocoaPods ends at `AdMixerMediation` 2.6.1, and the SPM-only 2.7.0 is not supported yet.
 
 ## What's new in 0.6.2
