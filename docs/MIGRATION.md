@@ -1,5 +1,10 @@
 # Migration
 
+## 0.6.3 → 0.7.0
+
+- No JavaScript API changes and no required steps. iOS keeps installing `AdMixerMediation` 2.6.1.
+- Optional: add one Podfile line to move to 2.7.0; see [Setup](./SETUP.md#opting-in-to-27-0).
+
 ## 0.6.2 → 0.6.3
 
 - Android core moves to 2.7.0 and BOM to 2026.12.01 (AdManager and Naver Ad Manager adapters 2.2.2). No JavaScript API changes; rebuild the native app.

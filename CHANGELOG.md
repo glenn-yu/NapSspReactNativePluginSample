@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 - 2026-12-22
+
+- iOS: apps can opt in to nap mx Mediation 2.7.0 with one Podfile line, using the podspec shipped in `ios/podspecs`. The default stays at 2.6.1.
+- Adapters stay on their CocoaPods versions; SPM-only adapter releases are not supported.
+
 ## 0.6.3 - 2026-12-22
 
 - Update Android core to 2.7.0, BOM to 2026.12.01, and the AdManager and Naver Ad Manager adapters to 2.2.2. Other adapters are unchanged.

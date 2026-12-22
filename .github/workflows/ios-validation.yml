@@ -3,8 +3,18 @@ on:
   workflow_dispatch:
 jobs:
   ios:
+    name: Mediation ${{ matrix.mediation }} (${{ matrix.frameworks || 'static libs' }})
     runs-on: macos-15
-    timeout-minutes: 35
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        mediation: ['2.6.1', '2.7.0']
+        frameworks: ['', 'static', 'dynamic']
+    env:
+      NAPSSP_IOS_MEDIATION: ${{ matrix.mediation }}
+      USE_FRAMEWORKS: ${{ matrix.frameworks }}
+      RCT_NEW_ARCH_ENABLED: '0'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,20 +30,48 @@ jobs:
       - run: npm install
         working-directory: example/ExampleHostApp
       - name: Install CocoaPods
-        run: bundle exec pod install
         working-directory: example/ExampleHostApp/ios
-        env:
-          RCT_NEW_ARCH_ENABLED: '0'
+        run: |
+          if [ -z "$USE_FRAMEWORKS" ]; then unset USE_FRAMEWORKS; fi
+          bundle exec pod install
+          grep -E "^  - AdMixer" Podfile.lock
+          grep -q "^  - AdMixerMediation (${{ matrix.mediation }})" Podfile.lock
       - name: Verify plugin bridge sources are in the Pods target
         run: |
           test -f ../node_modules/react-native-nap-ssp/ios/NapSspFullScreenRegistry.swift
           bundle exec ruby -rxcodeproj -e 'p=Xcodeproj::Project.open("Pods/Pods.xcodeproj"); t=p.targets.find { |x| x.name == "NapSspPlugin" }; abort "Missing NapSspPlugin target" unless t; files=t.source_build_phase.files_references.map(&:path).compact; %w[NapSspFullScreenRegistry.swift NapSspBridge.m].each { |name| abort "Missing bridge source: #{name}" unless files.any? { |f| f.end_with?(name) } }; puts "NapSspPlugin bridge sources included"'
         working-directory: example/ExampleHostApp/ios
-      - name: Build iOS simulator app
-        run: xcodebuild -workspace ExampleHostApp.xcworkspace -scheme ExampleHostApp -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+      - name: Build Release simulator app
         working-directory: example/ExampleHostApp/ios
-        env:
-          RCT_NEW_ARCH_ENABLED: '0'
+        run: |
+          set -o pipefail
+          xcodebuild -workspace ExampleHostApp.xcworkspace -scheme ExampleHostApp -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 build \
+            > xcodebuild.log 2>&1 || { grep -A40 "Undefined symbols" xcodebuild.log | head -60; grep -E "error:|ld: " xcodebuild.log | head -30; exit 1; }
+      - name: Launch on a simulator
+        working-directory: example/ExampleHostApp/ios
+        run: |
+          APP=build/Build/Products/Release-iphonesimulator/ExampleHostApp.app
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k in sorted(d, reverse=True) if 'iOS' in k for x in d[k] if 'iPhone' in x['name']))")
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$APP"
+          ID=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist")
+          OUT=$(xcrun simctl launch "$UDID" "$ID"); echo "$OUT"; PID=${OUT##*: }
+          sleep 30
+          if ! ps -p "$PID" > /dev/null; then
+            cat ~/Library/Logs/DiagnosticReports/ExampleHostApp*.ips 2>/dev/null | head -60
+            exit 1
+          fi
+      # The commands documented in docs/SETUP.md for moving an existing install between versions.
+      - name: Verify switching an existing install
+        if: matrix.mediation == '2.6.1' && matrix.frameworks == ''
+        working-directory: example/ExampleHostApp/ios
+        run: |
+          unset USE_FRAMEWORKS
+          NAPSSP_IOS_MEDIATION=2.7.0 bundle exec pod install
+          grep -q "^  - AdMixerMediation (2.7.0)" Podfile.lock
+          bundle exec pod update AdMixerMediation --no-repo-update
+          grep -q "^  - AdMixerMediation (2.6.1)" Podfile.lock
       - name: Verify core-only autolinking
         working-directory: example/ExampleHostApp/ios
         run: |
@@ -44,7 +82,8 @@ jobs:
           abort 'Expected exactly one adapter declaration' unless text.scan(pattern).length == 1
           File.write(path, text.sub(pattern, ''))
           RUBY
-          RCT_NEW_ARCH_ENABLED=0 bundle exec pod install
+          if [ -z "$USE_FRAMEWORKS" ]; then unset USE_FRAMEWORKS; fi
+          bundle exec pod install
           bundle exec ruby <<'RUBY'
           require 'xcodeproj'
           require 'yaml'

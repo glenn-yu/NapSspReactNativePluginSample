@@ -230,8 +230,9 @@ dependency and Maven repository to your app. The plugin does not include them.
 
 ### 4-1. CocoaPods
 
-The plugin stays on `AdMixerMediation` 2.6.1, the last version published to CocoaPods. Native SDK
-2.7.0 and later are SPM-only and are not supported by this plugin yet.
+By default the plugin installs `AdMixerMediation` 2.6.1, the last version published to CocoaPods.
+nap mx distributes 2.7.0 through Swift Package Manager only; see
+[Opting in to 2.7.0](#opting-in-to-27-0) to install it with CocoaPods.
 
 The base pod has no adapters by default. For adapters, declare the local plugin once before
 `use_native_modules!` in your existing target so autolinking sees the same pod source. Choose only
@@ -253,6 +254,25 @@ validated with an iOS build for 0.6.0; verify `pod install` and the host build.
 ```bash
 cd ios && pod install --repo-update
 ```
+
+#### Opting in to 2.7.0
+
+The plugin ships a podspec that installs the official 2.7.0 release zip (checksum verified) through
+CocoaPods. Add one line inside your target in `ios/Podfile`, then run `pod install`:
+
+```ruby
+pod 'AdMixerMediation', :podspec => '../node_modules/react-native-nap-ssp/ios/podspecs/AdMixerMediation.podspec'
+```
+
+Confirm that `ios/Podfile.lock` lists `AdMixerMediation (2.7.0)`. To return to 2.6.1, remove the
+line and run `pod update AdMixerMediation`. Adjust the path if your dependency is hoisted.
+
+* This is this plugin's installation method, not one published by nap mx.
+* Adapters stay on their CocoaPods versions. SPM-only adapter releases (for example AdFit 2.x and
+  Pangle 1.2.8+) are not available this way.
+* The podspec is fixed at 2.7.0; later SDK releases need a plugin update.
+* CI builds and launches the example app with 2.7.0 on the simulator. Ad delivery has not been
+  verified; test your own ad units before release.
 
 ### 4-2. Swift Package Manager
 
